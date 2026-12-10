@@ -16,11 +16,11 @@ $sha = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvari
 $manifest = @([ordered]@{
     guid = 'd9ed3154-82f7-4e4b-9b74-24831fc59d65'; name = 'JellyCache single-plugin read test'
     overview = 'Single-plugin same-season prefetch and local cache routing test.'
-    description = 'TEST ONLY. Jellyfin 12.1.0. Disabled by default; upgrades retain configuration. Automatic Ahead 2 with bounded storage. Known official 12.1 services use request, ffmpeg, subtitle and attachment lifetime protection; uncertain operations remain protected until restart. Paused-only administrator cleanup skips active readers and refuses unknown files. Full isolated Jellyfin 12.1 cleanup verified on Windows; NAS 0.4.1 acceptance remains pending. Manual reading mode remains available.'
+    description = 'TEST ONLY. Jellyfin 12.4.0 (also accepts 12.1.0). Disabled by default; upgrades retain configuration. Automatic Ahead 2 with bounded storage. Known official 12.4 services use request, ffmpeg, subtitle and attachment lifetime protection; uncertain operations remain protected until restart. Paused-only administrator cleanup skips active readers and refuses unknown files. Compiled against Jellyfin 12.4.0; the 12.4 delegation surface was verified identical to 12.1 upstream. Manual reading mode remains available.'
     owner = 'everink404'; category = 'General'
     versions = @([ordered]@{
-        version = $version; targetAbi = '12.1.0.0'; checksum = $md5
-        changelog = "$Tag. M2 safe management: paused-only cleanup of unoccupied managed cache; preserve active reads and origin fallback. See docs/M2_DELIVERY.md."
+        version = $version; targetAbi = '12.4.0.0'; checksum = $md5
+        changelog = "$Tag. Jellyfin 12.4 support: the media routing delegation was blocked by a hard-coded 12.1.0.0 ABI check, leaving the plugin in unsupported-registration and never routing playback to cache. The check now accepts 12.4.0.0 (and keeps 12.1.0.0) after verifying the IMediaSourceManager surface and MediaSourceManager registration are unchanged upstream. Rebuilt against Jellyfin.Controller/Model 12.4.0. No cache, prefetch or cleanup behaviour changed."
         sourceUrl = "https://everink404.github.io/jellyfin-smart-cache/packages/$Tag/$name"
         timestamp = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
     })

@@ -48,10 +48,22 @@ public sealed class ManagerOwner(IMediaSourceManager manager) : IDisposable
 
 public sealed class ServiceRegistrator : IPluginServiceRegistrator
 {
+    // Verified against upstream sources: v12.1 (ee91c75e) and v12.4 (83d0d0e7) expose an
+    // identical IMediaSourceManager surface and register the same singleton implementation.
+    // Anything outside this list keeps the original sources and reports unsupported-registration.
+    private static readonly Version[] SupportedControllerAbis =
+    [
+        new(12, 1, 0, 0),
+        new(12, 4, 0, 0)
+    ];
+
+    internal static bool IsSupportedControllerAbi(Version? version)
+        => version is not null && Array.IndexOf(SupportedControllerAbis, version) >= 0;
+
     public void RegisterServices(IServiceCollection services, IServerApplicationHost host)
     {
         var candidates = services.Where(d => d.ServiceType == typeof(IMediaSourceManager)).ToArray();
-        var supported = typeof(IMediaSourceManager).Assembly.GetName().Version == new Version(12, 1, 0, 0)
+        var supported = IsSupportedControllerAbi(typeof(IMediaSourceManager).Assembly.GetName().Version)
             && candidates.Length == 1 && candidates[0].Lifetime == ServiceLifetime.Singleton
             && candidates[0].ImplementationType?.FullName == "Emby.Server.Implementations.Library.MediaSourceManager";
         var lifecycle = supported && EncodingRegistration.CanWrap(services);

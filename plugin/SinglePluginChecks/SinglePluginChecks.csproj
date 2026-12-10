@@ -5,13 +5,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <UpstreamRoot>../../.tools/single-plugin-probe/source/jellyfin-ee91c75e777da41a9c4f4855e70adc604fbf2ef8</UpstreamRoot>
+    <UpstreamRoot>../../.tools/single-plugin-probe/source/jellyfin-83d0d0e7f76e23e2e085c8ff67d28b772d35967d</UpstreamRoot>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../JellyCache.ReadProbe/JellyCache.ReadProbe.csproj" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Jellyfin.Controller" Version="12.1.0" />
-    <PackageReference Include="Jellyfin.Model" Version="12.1.0" />
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" />
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0" />
     <PackageReference Include="AsyncKeyedLock" Version="8.0.2" />
     <Compile Include="$(UpstreamRoot)/Emby.Server.Implementations/Library/MediaSourceManager.cs" Link="Upstream/MediaSourceManager.cs" />
     <Compile Include="$(UpstreamRoot)/Emby.Server.Implementations/Library/LiveStreamHelper.cs" Link="Upstream/LiveStreamHelper.cs" />
