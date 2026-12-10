@@ -3,10 +3,18 @@
     "guid": "d9ed3154-82f7-4e4b-9b74-24831fc59d65",
     "name": "JellyCache single-plugin read test",
     "overview": "Single-plugin same-season prefetch and local cache routing test.",
-    "description": "TEST ONLY. Jellyfin 12.1.0. Disabled by default; upgrades retain configuration. Automatic Ahead 2 with bounded storage. Known official 12.1 services use request, ffmpeg, subtitle and attachment lifetime protection; uncertain operations remain protected until restart. Paused-only administrator cleanup skips active readers and refuses unknown files. Full isolated Jellyfin 12.1 cleanup verified on Windows; NAS 0.4.1 acceptance remains pending. Manual reading mode remains available.",
+    "description": "TEST ONLY. Latest 0.5.0.0 is compiled against Jellyfin 12.4.0 and supports Jellyfin 12.4 and 12.1. Disabled by default; upgrades retain configuration. Automatic Ahead 2 with bounded storage. Known official 12.4 services use request, ffmpeg, subtitle and attachment lifetime protection; uncertain operations remain protected until restart. Paused-only administrator cleanup skips active readers and refuses unknown files. Earlier 0.4.1.0 and previous packages target Jellyfin 12.1.0; they do not support 12.4.",
     "owner": "everink404",
     "category": "General",
     "versions": [
+      {
+        "version": "0.5.0.0",
+        "targetAbi": "12.4.0.0",
+        "checksum": "f7025ac37803a2f33c4680b8c8efe6ab",
+        "changelog": "v0.5.0-abi12.4-test.1. Jellyfin 12.4 support: the media routing delegation was blocked by a hard-coded 12.1.0.0 ABI check, leaving the plugin in unsupported-registration and never routing playback to cache. The check now accepts 12.4.0.0 (and keeps 12.1.0.0) after verifying the IMediaSourceManager surface and MediaSourceManager registration are unchanged upstream. Rebuilt against Jellyfin.Controller/Model 12.4.0. No cache, prefetch or cleanup behaviour changed.",
+        "sourceUrl": "https://everink404.github.io/jellyfin-smart-cache/packages/v0.5.0-abi12.4-test.1/JellyCache.ReadProbe_0.5.0.0.zip",
+        "timestamp": "2026-12-10T14:17:32Z"
+      },
       {
         "version": "0.4.1.0",
         "targetAbi": "12.1.0.0",
